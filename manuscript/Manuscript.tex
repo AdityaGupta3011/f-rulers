@@ -1,0 +1,686 @@
+\documentclass{amsart}
+\usepackage{amssymb,amsmath,amsrefs,amsthm,latexsym,hyperref,tipa,comment}
+
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\floor}[1]{\ensuremath{\lfloor #1 \rfloor}}
+\newcommand{\dfloor}[1]{\ensuremath{\left\lfloor #1 \right\rfloor}}
+\newcommand{\ceiling}[1]{\ensuremath{\lceil #1 \rceil}}
+\newcommand{\fracpart}[1]{\ensuremath{\{ #1 \}}}
+\newcommand{\NN}{\ensuremath{{\mathbb N}}}
+\newcommand{\ZZ}{\ensuremath{{\mathbb Z}}}
+\newcommand{\doublecheck}{{\textcolor{blue}{\checkmark\kern-0.6em\checkmark}}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\coeff}[2]{[x^{#1}]#2}
+\newcommand{\pos}[1]{#1^{+}}
+\newcommand{\Prob}{\mathbb{P}}
+
+\providecommand{\doi}[1]{#1}
+\providecommand{\MRev}[1]{\MR{#1}}
+
+\begin{document}
+\title{Asymptotics for polynomial generalizations of Golomb rulers} 
+
+\author[W. van Doorn]{Wouter van Doorn}
+\address{Groningen, the Netherlands}
+\email{wonterman1@hotmail.com}
+
+\author[A. Gupta]{Aditya Gupta}
+\address{University of Washington, USA}
+\email{adi3011@uw.edu} 
+
+\date{}
+
+\begin{abstract}
+For a given function $f$, we say that a finite set of integers is an $f$-ruler if every positive integer $d$ occurs at most $f(d)$ times as a difference. This generalizes the concept of a Golomb ruler or Sidon set. In this paper we find an asymptotic for the minimum diameter of an $f$-ruler with $n$ elements, for all non-constant polynomials $f$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+A finite set of integers is called a \emph{Golomb ruler} if all (positive) differences between its elements are distinct. Golomb rulers have appeared in the literature under several names, including Sidon sets, $B_2$-sets and Babcock sets, and they have connections to additive number theory and combinatorial design theory ~\cite{2004.Obryant}, as well as to frequency assignment problems~\cites{1984.Atkinson&Hassenklover, 1986.Atkinson&Santoro&Urrutia}. 
+
+We view the elements of a set as marks on a ruler and, to give an example, one can check that $\{0, 1, 4, 6\}$ is a Golomb ruler with $4$ marks. Its \emph{diameter} (i.e. its largest difference) is $6$, which is also the smallest possible diameter for a Golomb ruler with $4$ marks. Indeed, it is quickly checked that any $4$ integers give at least $6$ positive differences, and for a set to be a Golomb ruler all these differences must be distinct.
+
+A classical result states that the diameter of a Golomb ruler with $n$ marks must be at least $n^2 - Cn^{3/2}$ for some absolute constant $C$, and just improving this constant $C$ is already surprisingly difficult. Carter, O’Bryant and Tao~\cite{2026.Carter&OBryant&Tao} showed that one can take $C = 1.89$ for all $n \ge 1$, and it is unclear whether all $C > 0$ are admissible for all sufficiently enough $n$.
+
+Generalizing the concept of a Golomb ruler, we say that a set of integers is a \emph{$g$-Golomb ruler} if every difference occurs at most $g$ times. Generally $g$ is considered fixed (see e.g.~\cite{2015.Caicedo&Martos&Trujillo} and~\cite{2021.Ojeda&Urbano&Solarte}), but in the case of large $g$, O'Bryant and the second author~\cite{2026.Gupta&OBryant} recently showed that for every positive integer $b$ there exists a $g_0 = g_0(b)$ such that, for all $g > g_0$, the smallest diameter of a $g$-Golomb ruler with $g+b$ marks is exactly equal to $g + 2b - 2$. Moreover, an upper bound for $g_0$ was determined in terms of so-called \emph{LM rulers}: sets of integers for which every difference $d$ occurs at most $d-1$ times. More precisely, by~\cite{2026.Gupta&OBryant}*{Theorem 4} we know that one can take $g_0$ to be the minimum diameter of an LM ruler with $b - 1$ marks. Hence, in order to understand $g$-Golomb rulers with large $g$ it is helpful to understand LM rulers, and~\cite{2026.Gupta&OBryant}*{Theorem 3} shows that the minimum diameter of an LM ruler with $n$ marks grows on the order of $n^{3/2}$.
+
+The introduction of LM rulers naturally leads to a further generalization. Indeed, let $f : \mathbb{N} \to \mathbb{N}_0$ be any function from the positive integers to the non-negative integers. We then say that a finite set of integers is an $f$-ruler if every positive integer $d$ occurs at most $f(d)$ times as a difference of two elements. With $D_f(n)$ defined as the smallest diameter of an $f$-ruler with $n$ marks, the main result we prove determines $D_f(n)$ asymptotically whenever $f(d) \sim Ld^a$ for some $a \ge 1$ and $L > 0$. In particular, our result includes all non-constant polynomials with positive leading coefficient.
+
+\begin{theorem} \label{main}
+If the function $f : \mathbb{N} \to \mathbb{N}_0$ is such that there exist real numbers $a \ge 1$ and $L > 0$ with
+\[
+L = \lim_{d \to \infty} \frac{f(d)}{d^a},
+\]
+then we have the asymptotic\footnote{Generally when we write $o(1)$, we refer to a quantity that goes to $0$ as $n$ goes to infinity. Moreover, the speed with which it goes to zero as a function of $n$ is always independent of any other parameters or variables under consideration that are not assumed fixed.}
+\[
+D_f(n) = \left(\frac{(a+1)^{\frac{a+2}{a+1}}}{(a+2) L^{\frac{1}{a+1}}} + o(1) \right) n^{\frac{a+2}{a+1}}.
+\]
+\end{theorem}
+For the special case of $f(d) = d-1$ we have $a = L = 1$. Hence, the minimum diameter of an LM ruler with $n$ marks is $\left(\frac{2 \sqrt{2}}{3} + o(1)\right)n^{3/2}$, showing that the lower bound in~\cite{2026.Gupta&OBryant}*{Theorem 3} is asymptotically sharp.
+
+Proving the lower bound 
+\[
+D_f(n) \ge \left(\frac{(a+1)^{\frac{a+2}{a+1}}}{(a+2) L^{\frac{1}{a+1}}} + o(1) \right) n^{\frac{a+2}{a+1}}.
+\]
+is relatively straightforward and is done in Section~\ref{sec:lower}.
+
+A corresponding upper bound, i.e. a proof of the existence of an asymptotically optimal $f$-ruler, is significantly more difficult to obtain and occupies the majority of the rest of this paper. 
+
+We note that Ariel Williams~\cite{2026.Williams} reports a separate proof of the same
+sharp asymptotic for LM rulers using a different construction. Our work on the general $f$-ruler asymptotic was already under way by June 2026, and developed independently of Williams's November 2026 preprint.
+
+
+\section{Use of AI tools}
+This paper is the result of a fruitful collaboration between human researchers and AI. First we constructed explicit LM rulers, based on the denominators of the ordered Farey fractions. This construction gives rise to a ruler with $n$ marks and diameter $\left(\frac{\pi}{3} + o(1)\right)n^{3/2}$, and was added to~\cite{2026.Gupta&OBryant}. Here we note that $\frac{\pi}{3} \approx 1.047$, while the constant from the lower bound equals $\frac{2 \sqrt{2}}{3} \approx 0.943$. Working with Aristotle, a formal reasoning agent developed by Harmonic~\cite{2025.AchimEtAl}, we then sharpened the Farey denominator idea, bringing the constant down to about $0.98$ in the process. Afterwards, Claude and ChatGPT managed to apply the probabilistic method to construct an LM ruler reaching the optimal constant of $\frac{2 \sqrt{2}}{3} + o(1)$. This result was then formally verified in Lean by Aristotle, with the natural language proof read and digested by the authors. While writing up this result in our own words, we realized that the proof could be generalized to include $f$-rulers for any linear $f$, and we further considered the prospect of an optimal bound for any function $f$ that is asymptotically equivalent to a non-constant polynomial. This general result was then proven by Claude and ChatGPT, and once again formally verified by Aristotle. Finally, the authors wrote down the general proof as cleanly as possible, and the end result you see here is entirely human-generated.
+
+
+
+\section{The lower bound} \label{sec:lower}
+We start off by proving the lower bound of Theorem~\ref{main}, which is the easy direction. Consider the sequence of gaps $g_1, g_2, \ldots, g_{n-1}$ between consecutive elements. Since every gap is a distance, we in particular have that a positive integer $d$ occurs at most $f(d)$ times as a gap $g_i$. Hence, the total diameter is at least 
+\[
+\sum_{d=1}^k f(d)d = \big(L + o(1) \big) \sum_{d=1}^k d^{a+1} = \left(\frac{L}{a+2} + o(1) \right) k^{a+2},
+\]
+where $k$ is the largest integer with
+\[
+n-1 \ge \sum_{d=1}^k f(d) = \big(L + o(1) \big) \sum_{d=1}^k d^a = \left(\frac{L}{a+1} + o(1) \right) k^{a+1}.
+\]
+By the maximality of $k$ we find
+\[
+n = \left(\frac{L}{a+1} + o(1) \right) k^{a+1},
+\]
+so that
+\[
+k = \left(\frac{a+1}{L} + o(1) \right)^{\frac{1}{a+1}} n^{\frac{1}{a+1}}.
+\]
+Plugging in this expression for $k$, we deduce that the diameter is indeed at least
+\[
+\left(\frac{L}{a+2} + o(1) \right) k^{a+2} = \left(\frac{(a+1)^{\frac{a+2}{a+1}}}{(a+2) L^{\frac{1}{a+1}}} + o(1) \right) n^{\frac{a+2}{a+1}},
+\]
+finishing the proof.
+
+The astute reader may note that we never used the assumption $a \ge 1$ in the above proof. Indeed, this lower bound works for all $a \ge 0$. As it turns out, however, the result is no longer tight for 
+\[
+a < \frac{\log 2}{\log (3/2)} - 1 \approx 0.71,
+\]
+and we will elaborate on this further in Section~\ref{sec:smalla}.
+
+
+\section{Setting up the upper bound proof}
+We now turn to the proof of the upper bound, i.e. the existence of an asymptotically optimal $f$-ruler. For this we construct a sequence of gaps, say $g_1, g_2, \ldots, g_{n-1}$, with which one can make the ruler $\{0, g_1, g_1 + g_2, \ldots, g_1 + g_2 + \cdots + g_{n-1}\}$ with $n$ marks. Any difference $d$ can then be written as $d = g_i + g_{i+1} + \cdots + g_j$.
+
+Let $\varepsilon \in \left(0, \frac{1}{4}L \right)$ be given, assume that $n$ is sufficiently large, and let $h$ be the largest integer with 
+\begin{equation} \label{h}
+\frac{2^{a+1} (L - 4 \varepsilon)}{a+1} h^{a+1} \le n.
+\end{equation}
+We then aim to prove the existence of an $f$-ruler with at least $$\frac{2^{a+1}(L - 3\varepsilon)}{a+1}h^{a+1} > n$$ gaps and diameter at most
+\[
+\left(\frac{2^{a+2} (L - \varepsilon)}{a+2} + o(1) \right) h^{a+2}.
+\]
+By~\eqref{h}, this latter quantity is at most
+\[
+\left(\frac{L - \varepsilon}{a+2} \left(\frac{a+1}{L - 4 \varepsilon} \right)^{\frac{a+2}{a+1}} + o(1) \right) n^{\frac{a+2}{a+1}},
+\]
+so that the proof is finished by letting $\varepsilon$ go to $0$.
+
+In order to construct this $f$-ruler, we define a multiset $\mathcal{G}$ of weighted gaps that contains single gaps and triples of gaps. More precisely, define 
+\[
+I := (h, 2h - \sqrt{h}) \cap \mathbb{N}.
+\]
+Then for every $r \in I$ we add the single gap $r$ with weight $r^a - 2(r-h)^a$ to $\mathcal{G}$, and for every pair $r, s \in I$ with $r > s$ we add the triple $(r, 2h-s, r)$ with weight $(r-s)^a - (r-s-1)^a$ to $\mathcal{G}$. With $W$ the total weight of all elements in $\mathcal{G}$, we then independently draw $\lfloor (L - 2\varepsilon)W \rfloor$ elements from $\mathcal{G}$, with probability proportional to their weight. We draw these elements with replacement, and we concatenate them. This is then our sequence of gaps, with which to construct our ruler. We need to show that the ruler we obtain this way has, with high probability (i.e. with probability tending to $1$ as $n$ goes to infinity), three properties:
+
+\begin{enumerate}
+	\item The number of gaps (and therefore the number of marks) is at least $$\frac{2^{a+1}(L - 3\varepsilon)}{a+1}h^{a+1} > n.$$
+	\item The diameter is at most
+\[
+\left(\frac{2^{a+2} (L - \varepsilon)}{a+2} + o(1) \right) h^{a+2}.
+\]
+	\item Every distance $d$ occurs at most $f(d)$ times.
+\end{enumerate}
+
+Let us deal with these properties in order. 
+
+\section{The first property} \label{sec:first}
+Recalling the definition of $\mathcal{G}$, the weight of all triples which have first and last gap equal to $r$ is equal to
+\begin{equation} \label{rtriple}
+\sum_{s = h+1}^{r-1} \big((r - s)^a - (r - s - 1)^a\big) = (r - h - 1)^a,
+\end{equation}
+which implies that the combined weight of the triple gaps is
+\[
+\sum_{r \in I} (r - h - 1)^a = \sum_{r = 0}^{\lceil h - \sqrt{h} - 2 \rceil} r^a = \sum_{r = 1}^{h} r^a + O(h^{a+\frac{1}{2}}) = \left(\frac{1}{a+1} + o(1) \right)h^{a+1}.
+\]
+On the other hand, the combined weight of the single gaps is
+\[
+\sum_{r \in I} \big(r^a - 2(r - h)^a \big) = \sum_{r = 1}^{2h} r^a - 3 \sum_{r = 1}^h r^a + O(h^{a+\frac{1}{2}}) = \left(\frac{2^{a+1} - 3}{a+1} + o(1) \right)h^{a+1}.
+\]
+Adding these weights gives us
+\begin{equation} \label{eq:totalweight}
+W = \left(\frac{1}{a+1} + o(1) \right)h^{a+1} + \left(\frac{2^{a+1} - 3}{a+1} + o(1) \right)h^{a+1} = \left(\frac{2^{a+1} - 2}{a+1} + o(1) \right)h^{a+1},
+\end{equation}
+while the average number of gaps in a single draw is
+\[
+\frac{1}{W} \left[3\left(\frac{1}{a+1} + o(1) \right)h^{a+1} + \left(\frac{2^{a+1} - 3}{a+1} + o(1) \right)h^{a+1}\right] = \frac{1}{W}\left(\frac{2^{a+1}}{a+1} + o(1) \right)h^{a+1}.
+\]
+As we draw $\lfloor (L - 2\varepsilon)W \rfloor$ elements, the total expected number of gaps equals 
+\[
+\left(\frac{2^{a+1} (L - 2 \varepsilon)}{a+1} + o(1) \right)h^{a+1}.
+\]
+In order to use this to calculate the number of gaps, let us reiterate that a single draw gives us either $1$ or $3$ gaps. Hence, the variance of the number of gaps contributed by a single draw is at most $4$. Because we draw $\lfloor (L - 2\varepsilon)W \rfloor$ elements, the variance of the total number of gaps is (if $n$ and therefore $h$ are large enough) smaller than 
+\[
+4LW < 2^{a+2} L h^{a+1} = O(h^{a+1}),
+\]
+as $a$ and $L$ are assumed fixed.  Hence, by Chebyshev's inequality, with high probability the total number of gaps is at least
+\[
+\frac{2^{a+1}(L - 3\varepsilon)}{a+1}h^{a+1},
+\]
+as desired.
+
+
+\section{The second property} \label{sec:second}
+In order to prove the second property on the diameter we need to calculate what the expected length is of one draw, which is equal to $\frac{1}{W}$ times the weighted sum of the lengths of all gaps in $\mathcal{G}$. For an $r \in I$, the single gap $r$ contributes weight $r^a - 2(r - h)^a$, while the triples with first and third gap equal to $r$ have combined weight $(r - h - 1)^a$ as calculated in~\eqref{rtriple}. Since the latter weight counts for both occurrences of $r$ in a triple, the total weight with which an $r \in I$ occurs as a gap is 
+\begin{equation} \label{weightrinI}
+\big(r^a - 2(r - h)^a \big) + 2 (r - h - 1)^a.
+\end{equation}
+Multiplying this by the length of the gap $r$ and summing this over all $r \in I$ gives a contribution of
+\begin{equation} \label{weightedoutergaplength}
+\sum_{r \in I} r (r^a - 2(r - h)^a + 2 (r - h - 1)^a) = \sum_{r \in I} r^{a+1} + O(h^{a+1}) = \left(\frac{2^{a+2} - 1}{a+2} + o(1) \right) h^{a+2}
+\end{equation}
+to the weighted sum of all gap lengths. 
+
+It remains to consider the contribution of all the middle gaps $2h - s$. For a fixed $s \in I$, the gap $2h - s$ occurs once in every triple $(r, 2h - s, r)$ with $r \in I$ with $r > s$. As we recall that such a triple has weight $(r - s)^a - (r - s - 1)^a$, the combined weight for a fixed $s$ telescopes and is equal to
+\begin{equation} \label{weightsinI}
+\sum_{\substack{r \in I \\ r > s}} \big((r - s)^a - (r - s - 1)^a \big) = \left(\lceil 2h - \sqrt{h} - 1  - s \rceil \right)^a = (2h - s)^a + O(h^{a-\frac{1}{2}}).
+\end{equation}
+The middle gaps therefore contribute
+\begin{equation} \label{weightedmiddlegaplength}
+\sum_{s \in I} (2h - s) \big((2h - s)^a + O(h^{a-\frac{1}{2}}) \big) = \sum_{s \in I} (2h - s)^{a+1} + O(h^{a + \frac{3}{2}}) = \left(\frac{1}{a+2} + o(1) \right) h^{a+2}.
+\end{equation}
+Adding~\eqref{weightedoutergaplength} and~\eqref{weightedmiddlegaplength} and dividing by the total weight $W$, we find that the expected length of a single draw is
+\[
+\frac{1}{W}\left(\frac{2^{a+2}}{a+2} + o(1)\right)h^{a+2},
+\]
+so that the total expected length after all $\lfloor (L - 2\varepsilon)W \rfloor$ draws (i.e. the expected diameter of the ruler) equals
+\[
+\left(\frac{2^{a+2}(L - 2\varepsilon)}{a+2} + o(1)\right)h^{a+2}.
+\]
+In order to apply Chebyshev's inequality again to finish the proof of the second property, it now suffices to show that the variance for the total diameter is $o(h^{2a+4})$. This is not hard to see, however, as every element of $\mathcal{G}$ has length between $h$ and $5h$, so that the variance of the length contributed by a single draw is at most $16h^2$. Multiplying this by the number of draws, we indeed see that the variance for the total diameter is at most
+\[
+16h^2LW < 2^{a+4}Lh^{a+3} = o(h^{2a+4}).
+\]
+
+\section{The third property}
+For the third and final property we define $Y_i(d) \in \{0, 1, 2, 3\}$ to be the number of sums of consecutive gaps that start in the $i$-th element and are equal to $d$. We then claim the following upper bound on the expected value $\mathbb{E}[Y_i(d)]$. 
+
+\begin{lemma} \label{expectation}
+For all positive integers $d$ we have
+\[
+\mathbb{E}[Y_i(d)] \le \frac{\big(1 + o(1)\big)d^a}{W}.
+\]
+\end{lemma}
+To prove this lemma we have to distinguish between $d \le 2h$ and $d > 2h$, and we start with the former.
+
+
+\subsection{Expected number of representations for small \texorpdfstring{$d$}{d}} \label{sec:thirdsmall}
+Let us first note that, by construction of $\mathcal{G}$, every sum of two consecutive gaps is larger than $2h$. In particular, every representation of a positive integer $d \le 2h$ as a sum of consecutive gaps must consist of a single gap. Now, if $d \in I$, we recall~\eqref{weightrinI} which gives that the weight with which $d$ occurs as a gap is at most 
+\[
+\big(d^a - 2(d - h)^a \big) + 2 (d - h - 1)^a < d^a.
+\]
+On the other hand, if $\mathbb{E}[Y_i(d)] > 0$ for a $d \notin I$, then it must occur as the middle gap of a triple, say $d = 2h-s$ for some $s \in I$. As in~\eqref{weightsinI}, the weight with which $d$ occurs is bounded by
+\[
+\sum_{\substack{r \in I \\ r > s}} \big((r - s)^a - (r - s - 1)^a \big) = \left(\lceil 2h - \sqrt{h} - 1  - s \rceil \right)^a < d^a
+\]
+as well. Dividing by $W$, we therefore obtain
+\[
+\mathbb{E}[Y_i(d)] \le \frac{d^a}{W}
+\]
+for all $d \le 2h$, proving Lemma~\ref{expectation} for these values of $d$ even without the need of the $o(1)$-term. 
+
+\begin{comment}
+Let $X_i(d)$ denote the random variable counting the number of times $d$ occurs as a gap in the $i$-th element that we draw, so that $X_i(d) \in \{0, 1, 2\}$ for all $i$. With $X(d)$ defined as the sum of $X_i(d)$ over all $i$ with $1 \le i \le \lfloor (L - 2\varepsilon)W \rfloor$, we have $\frac{1}{2} X_i(d) \in [0, 1]$ and 
+\[
+\mathbb{E}\left[\frac{1}{2} X(d) \right] \le \left(\frac{1}{2} L - \varepsilon \right)d^a.
+\]
+We now apply the multiplicative Chernoff bound (see e.g.~\cite{Doerr}*{Equation 1.10.5 and Theorem 1.10.21}) to $\frac{1}{2} X(d)$ and recall $\varepsilon < \frac{1}{4} L$ to deduce
+%
+\begin{align*}
+\mathbb{P}\big(X(d) > f(d)\big)
+&\le \mathbb{P}\left(\frac{1}{2} X(d) > \frac{1}{2} \left(L - \varepsilon \right) d^a \right) \\
+&\le \mathbb{P}\left(\frac{1}{2} X(d) > \left(1 + \frac{\varepsilon}{L}\right) \left(\frac{1}{2} L - \varepsilon \right) d^a \right) \\
+&\le \exp\left(- \frac{\varepsilon^2}{3L^2} \frac{L d^a}{4} \right) \\
+&= \exp\left(- \frac{\varepsilon^2 d^a}{12L}\right).
+\end{align*}
+
+By taking a union bound over all $d \le 2h$ we conclude that, with high probability, the number of sums of consecutive gaps that are equal to $d$, is indeed at most $f(d)$.
+\end{comment}
+
+\subsection{Large \texorpdfstring{$d$}{d}} \label{sec:thirdlarge}
+\subsubsection{Initial segments} \label{sec:initial}
+In order to prove Lemma~\ref{expectation} for $d > 2h$ we need a uniform estimate on the probability that a given integer occurs as the sum of an initial segment.
+
+\begin{lemma} \label{initialsegment}
+For a given positive integer $t$, let $p_t$ be the probability that $t$ is the sum of an initial segment of our sequence of gaps. Then
+\[
+p_t \le \frac{a + 1 + o(1)}{2h}.
+\]
+\end{lemma}
+
+We first show how Lemma~\ref{initialsegment} follows from the following bound.
+
+\begin{lemma} \label{initialsegmentonedraw}
+Let $G$ be a random draw from $\mathcal{G}$ and, with $\lVert G \rVert$ the length of $G$, define
+\[
+q := \max_t \frac{\mathbb{P}(t \text{ is a non-empty initial sum of } G)} {\mathbb{P}(\lVert G \rVert \ge t-h)},
+\]
+where the maximum is taken over all positive integers $t$ for which the numerator is non-zero (in which case the denominator is non-zero as well). Then
+\[
+q \le \frac{a + 1 + o(1)}{2h}.
+\]
+\end{lemma}
+
+Let us assume Lemma~\ref{initialsegmentonedraw} for now, and see how Lemma~\ref{initialsegment} follows from it.
+
+\begin{proof}[Proof of Lemma~\ref{initialsegment}]
+Extend our ruler by infinitely many further (independent) draws from $\mathcal{G}$. This extension can only increase the probability, so it is sufficient to show the inequality $p_t \le q$ for this infinite sequence. We prove it by induction on $t$, and note that $p_t = 0 \le q$ for $t \le h$, as the first gap of every element of $\mathcal{G}$ is larger than $h$. So let $t > h$ and suppose that the result holds for all positive integers smaller than $t$. We condition on the first element $G$ that we draw. There are two possibilities for $t$ to be the sum of an initial segment: either $t \le \lVert G \rVert$ and $t$ is a non-empty initial sum of $G$, or $t > \lVert G \rVert$ and $t - \lVert G \rVert$ is the sum of an initial segment of the independent infinite sequence we obtain by removing $G$. This latter possibility only happens if $t - \lVert G \rVert > h$ and has, by the induction hypothesis, probability at most $q$. Hence,
+\begin{align*}
+p_t &\le \mathbb{P}(t \text{ is a non-empty initial sum of }G) + q \cdot \mathbb{P}(\lVert G \rVert < t - h ) \\
+&\le q \cdot \mathbb{P}(\lVert G \rVert \ge t - h ) + q  \cdot \mathbb{P}(\lVert G \rVert < t - h ) \\
+&= q. \qedhere
+\end{align*}
+\end{proof}
+
+Now, to be able to prove Lemma~\ref{initialsegmentonedraw}, we need the following algebraic inequality.
+
+\begin{lemma} \label{algebra}
+For all $u \in (0, 1)$ we have the inequality
+\[
+au(1-u)^{a-1} \le \frac{1}{2} + \frac{(a+1)u^2}{4}.
+\]
+\end{lemma}
+
+\begin{proof}
+First assume that $a \ge 2$. We then differentiate the left-hand side with respect to $u$ to find that the maximum occurs at $u = \frac{1}{a}$ with the maximum equal to $\left(\frac{a-1}{a} \right)^{a-1}$. As the latter is a decreasing function of $a \ge 2$, it is at most $\frac{1}{2}$. 
+
+If $1 \le a < 2$, then the function $(1-u)^{a-1}$ is concave, implying that the tangent line at $u = 0$ lies above the graph:
+\[
+(1-u)^{a-1} \le 1 - (a-1)u.
+\]
+Multiplying by $4au$ shows that it is sufficient to prove
+\[
+4au - 4a(a-1)u^2 \le 2 + (a+1)u^2,
+\]
+or equivalently
+\[
+(4a^2 - 3a + 1)u^2 - (4a)u + 2 \ge 0.
+\]
+As the discriminant of this quadratic polynomial in $u$ is 
+\[
+16a^2 - 8(4a^2 - 3a + 1) = -16(a-1)\left(a-\frac{1}{2}\right) \le 0,
+\]
+the proof is finished.
+\end{proof}
+
+We will now prove Lemma~\ref{initialsegmentonedraw}, which would finish the proof of Lemma~\ref{initialsegment}.
+
+\begin{proof}[Proof of Lemma~\ref{initialsegmentonedraw}]
+Let $t$ be an arbitrary but fixed positive integer for which there exists a $G \in \mathcal{G}$ with an initial sum equal to $t$. That is, we assume that $t$ is any integer such that the numerator $\mathbb{P}(t \text{ is a non-empty initial sum of } G)$ in the definition of $q$ is larger than $0$. Now, any non-empty initial sum of $G$ consists either of the first gap of $G$, the sum of the first two gaps, or the sum of all three gaps, and we consider these three cases separately. 
+
+\textit{Case I.} If $t$ equals the first gap of an element $G$, then $t = r$ for some $r \in I$, so that 
+\[
+\lVert G \rVert \ge h \ge r - h = t - h.
+\]
+In other words, $\mathbb{P}(\lVert G \rVert \ge t-h) = 1$. As the single gap $r$ has weight $r^a - 2(r-h)^a$, the total weight of all elements of $\mathcal{G}$ which start with $r \le 2h$ is, by~\eqref{rtriple}, at most
+\[
+r^a - 2(r-h)^a + (r-h-1)^a \le r^a - (r - h)^a \le (2^a - 1)h^a.
+\]
+Dividing this by 
+\[
+W =  \left(\frac{2^{a+1} - 2}{a+1} + o(1) \right)h^{a+1}
+\]
+shows that the quotient in the definition of $q$ is at most
+\[
+\frac{(2^a - 1)h^a}{\left(\frac{2^{a+1} - 2}{a+1} + o(1) \right)h^{a+1}} = \frac{a + 1 + o(1)}{2h},
+\]
+as desired. 
+
+\textit{Case II.} Moving on to the second case, assume $t$ is the sum of the first two gaps of an element of $\mathcal{G}$, in which case $t$ equals $2h + r - s$ for some $r, s \in I$ with $r > s$. With $u$ defined as $\frac{3h - t}{h} \in (0, 1)$, the number of such triples is 
+\[
+3h - t + O(\sqrt{h}) = \big(u + o(1)\big)h,
+\]
+while the weight of every such triple is, by the mean value theorem, bounded by 
+\[
+(t - 2h)^a - (t - 2h - 1)^a \le a(t - 2h)^{a-1} = a(1-u)^{a-1}h^{a-1}.
+\]
+By Lemma~\ref{algebra}, the total weight of the elements for which $t$ is the sum of the first two gaps is therefore at most
+\[
+a\big(u + o(1)\big)(1-u)^{a-1}h^{a} \le \left(\frac{1}{2} + \frac{(a+1)u^2}{4} + o(1)\right)h^a.
+\]
+Looking at the denominator $\mathbb{P}(\lVert G \rVert \ge t-h)$, the inequality $\lVert G \rVert \ge t-h$ is true for every triple, whose combined weight we recall is 
+\[
+\left(\frac{1}{a+1} + o(1) \right)h^{a+1}.
+\]
+The inequality $\lVert G \rVert \ge t-h$ also holds for all single gaps $r \ge t - h$ for which we have
+\[
+r^a - 2(r - h)^a \ge h^a - (r - h)^a \ge h^{a-1}(2h - r).
+\]  
+Their combined weight is at least
+\[
+\sum_{\substack{r \in I \\ r \ge t - h}} \big(r^a - 2(r - h)^a \big) \ge h^{a-1} \sum_{\substack{r \in I \\ r \ge t - h}} (2h - r) \ge h^{a-1} \left(\sum_{i=1}^{3h - t} i - O(h) \right) = \left(\frac{u^2}{2} + o(1)\right)h^{a+1}.
+\]
+Combining the bounds, we also obtain for the second case that
+\[
+\frac{\mathbb{P}(t \text{ is a non-empty initial sum of }G)}{\mathbb{P}(\lVert G \rVert \ge t - h)}
+\le \frac{\big(\frac{1}{2} + \frac{(a+1)u^2}{4} + o(1)\big)h^a}{\left(\frac{1}{a+1} + \frac{u^2}{2} + o(1)\right)h^{a+1}}
+= \frac{a + 1 + o(1)}{2h}.
+\]
+\textit{Case III.} It remains to show the claimed bound for the case where $t$ is the sum of all three gaps of an element $G = (r, 2h-s, r)$, in which case $3h < t < 5h$. For every fixed value of the difference $r-s$ (say $k = r-s$), there is at most one such triple whose sum is equal to $t$. Indeed, one can check that this must be the triple 
+\[
+(t - 2h - k, 4h - t + 2k, t - 2h - k),
+\]
+while the combined weight of all such triples is 
+\begin{equation} \label{ksum}
+\sum_k \big(k^a - (k-1)^a\big),
+\end{equation}
+where the sum is taken over all possible values of $k$. For these possible values of $k$, we note that $t = 2r + 2h - s$, while
+\[
+k + 4h > 2r + 2h - s = 2k + 2h + s > 2k + 3h,
+\]
+giving 
+\begin{equation} \label{kbounds}
+t - 4h < k < \frac{t - 3h}{2}.
+\end{equation}
+In particular, if we first assume $3h < t \le 4h$, then the upper bound~\eqref{kbounds} gives $k < \frac{h}{2}$, implying that~\eqref{ksum} is bounded by 
+\[
+\left(\frac{h}{2}\right)^a \le \frac{h^a}{2}.
+\]
+We now combine this inequality with the fact that every triple (whose combined weight we, once more, recall is $\left(\frac{1}{a+1} + o(1) \right)h^{a+1}$) contributes to the denominator ${\mathbb{P}(\lVert G \rVert \ge t - h)}$, as every triple has length larger than $3h$. We therefore conclude that
+\[
+\frac{\mathbb{P}(t \text{ is a non-empty initial sum of }G)}{\mathbb{P}(\lVert G \rVert \ge t - h)}
+\le \frac{\frac{1}{2}h^a} {\left(\frac{1}{a+1} + o(1) \right)h^{a+1}} = \frac{a + 1 + o(1)}{2h}.
+\]
+On the other hand, if $4h < t < 5h$, the inequalities from~\eqref{kbounds} imply that~\eqref{ksum} is bounded by 
+\begin{align}
+\left(\frac{t - 3h}{2} \right)^a - (t - 4h)^a &= \left(\frac{h + (t - 4h)}{2} \right)^a - (t - 4h)^a \nonumber \\
+&\le \frac{h^a + (t - 4h)^a}{2} - (t - 4h)^a \nonumber \\
+&= \frac{h^a}{2} - \frac{(t - 4h)^a}{2} \nonumber \\
+&\le \frac{h^a}{2} - \frac{(t - 4h)^{a+1}}{2h} \nonumber \\
+&\le \frac{1}{2h} \left(h^{a+1} - \frac{(t - 4h)^{a+1}}{2^a}\right). \label{ksumbound}
+\end{align}
+In order to calculate $\mathbb{P}(\lVert G \rVert \ge t - h)$, consider a triple gap $G = (r, 2h - s, r)$ with $k = r - s$. Its length $\lVert G \rVert$ is equal to $2r + 2h - s = r + 2h + k$, which is smaller than $t - h$ precisely when 
+\begin{equation} \label{randomshit}
+r - h < t - 4h - k.
+\end{equation}
+On the other hand, $r - h > r - s = k$, so the possible values of $r-h$ are contained in the interval $(k, t - 4h - k)$. Consequently, $r-h$ can take on fewer than $t - 4h - 2k$ different values for a given difference $k$. Moreover, combining~\eqref{randomshit} with the fact that $k = r-s < r-h$ shows that $k < \frac{t - 4h}{2}$. Hence, with $K$ the largest integer smaller than $\frac{t-4h}{2}$, the combined weight of all triples $G$ with $\lVert G \rVert < t - h$ is at most
+\begin{align*}
+\sum_{k = 1}^K (t - 4h - 2k)\big(k^a - (k - 1)^a\big) &= \sum_{k = 1}^{K-1} 2k^a + (t - 4h - 2K)K^a  \\
+&\le \sum_{k = 1}^{K-1} 2k^a + 2K^a \\
+&= \frac{(t - 4h)^{a+1}}{(a+1)2^a} + O(h^a).
+\end{align*}
+Therefore, the total weight of all triples whose length is at least $t - h$ is at least
+\[
+\frac{1}{a+1}\left(h^{a+1} - \frac{(t - 4h)^{a+1}}{2^a} \right) + o(h^{a+1}).
+\]
+Combining this with~\eqref{ksumbound} and applying the fact that $t$ was arbitrary shows that $q$ is at most $\frac{a+1+o(1)}{2h}$, finishing the proof.
+\end{proof}
+
+
+\subsubsection{Lemma~\ref{expectation}}
+We can now prove Lemma~\ref{expectation} for $d > 2h$ as well.
+
+\begin{proof}
+Combining Lemma~\ref{initialsegment} with our bound~\eqref{eq:totalweight} on $W$, the probability that a sum starting at the first gap of the $i$-th element is equal to $d$ is at most 
+\[
+\frac{a + 1 + o(1)}{2h} \le \frac{\big(2^a - 1 + o(1) \big)h^a}{W}.
+\] 
+We need to add this to the probabilities that a sum that starts at either the second or third gap of the $i$-th element is equal to $d$, and in both cases this implies that the $i$-th element is a triple, say $(r, 2h - s, r)$. 
+
+Define $m := \min(d - 2h, h)$ and let us first consider the triples with $r \le d - h$. Recalling~\eqref{rtriple}, the combined weight of these triples is at most
+\[
+\sum_{r = h+1}^{h+m} (r - h - 1)^a = \sum_{r = 0}^{m-1} r^a \le \frac{m^{a+1}}{a+1}.
+\]
+Using the inequality $r \le d - h$, we also note that the final two elements of the triple add up to $(2h - s) + r < h + r \le d$. This implies that any sum that equals $d$ and starts at either the second or the third gap must contain gaps of later elements. In particular, conditional on drawing this triple, both possibilities have probability at most $\frac{a + 1 + o(1)}{2h}$ by Lemma~\ref{initialsegment}. And so, the sums starting at either the second or third gap of a triple with $r \le d - h$ equal to $d$ contribute at most
+\[
+2 \cdot \frac{a + 1 + o(1)}{2hW} \cdot \frac{m^{a+1}}{a+1} \le \frac{\big(1 + o(1) \big)m^a}{W}
+\]
+to $\mathbb{E}[Y_i(d)]$. 
+
+To calculate the contribution of the triples with $r > d - h$, we note that any sum that extends beyond the triple is larger than $d$, as the first gap of the next element is at least $h$. Hence, the only possibility we have to take into account in this case is when the second and third gap add up to $d$. For every given $r$ there is at most one such triple, with these triples having combined weight at most
+\[
+\sum_{\substack{r \in I \\ r > d - h}} \big((r - s)^a - (r - s - 1)^a \big) \le \sum_{r = h+m+1}^{2h} \big((r - h)^a - (r - h - 1)^a \big) = h^a - m^a.
+\]
+Combining all contributions to $\mathbb{E}[Y_i(d)]$ now gives
+\begin{align*}
+\mathbb{E}[Y_i(d)]
+&\le \frac{\big(2^a - 1 + o(1) \big)h^a}{W} + \frac{\big(1 + o(1) \big)m^a}{W} + \frac{h^a - m^a}{W} \\
+&= \frac{\big(2^a + o(1) \big)h^a}{W} \\
+&\le \frac{\big(1 + o(1) \big)d^a}{W},
+\end{align*}
+as desired.
+\end{proof}
+
+
+\subsection{Finishing the proof}
+We define $k := \left\lceil \frac{d}{h + 1} \right\rceil$ and note that any sum counted by $Y_i(d)$ uses at most $k$ consecutive elements. We further note that every gap is at least $\sqrt{h}$, so the third property is trivial if $d < \sqrt{h}$. We are therefore free to assume $d \ge \sqrt{h}$ in which case
+\[
+\frac{d^a}{k} \ge \frac{d}{1 + d/h} = \frac{hd}{h+d} > \frac{\sqrt{h}}{2}.
+\]
+Now, for every $1 \le j \le k$, define 
+\[
+Y^{(j)}(d) := \sum_{\substack{1 \le i \le \left\lfloor (L - 2\varepsilon)W \right\rfloor \\ i \equiv j \pmod k}} Y_i(d).
+\]
+The random variables in each of these sums are independent, since the sets of draws that determine any two of them are disjoint. Moreover, 
+\[
+Y(d) := \sum_{i = 1}^{\left\lfloor (L - 2\varepsilon)W \right\rfloor} Y_i(d) = \sum_{j = 1}^{k} Y^{(j)}(d).
+\]
+The goal is to show that, with high probability, we have $Y(d) \le f(d)$ for all $d$. Since $Y(d) \le 3LW \le f(d)$ for $d^a \ge 4W$ and large enough $h$, we only have to consider those $d$ with 
+\[
+d = O(W^{1/a}) = O(h^{(a+1)/a}) = O(h^2),
+\]
+in which case $k = O(h)$. Hence, by the union bound it suffices to show that 
+\[
+\mathbb{P}\left(Y^{(j)}(d) > \frac{f(d)}{k} \right) = o(h^{-3})
+\]
+holds uniformly for all positive integers $\sqrt{h} \le d = O(h^2)$ and all $1 \le j \le k$. To show this, we first note that linearity of expectation gives us
+\[
+\mathbb{E}\big[Y^{(j)}(d)\big] 
+\le \left(\frac{ (L - 2\varepsilon)W}{k} + 1 \right) \frac{\big(1 + o(1)\big)d^a}{W} 
+= \big(L - 2\varepsilon + o(1)\big) \frac{d^a}{k} 
+< \left(L - \frac{3 \varepsilon}{2}\right) \frac{d^a}{k}.
+\]
+We now apply the multiplicative Chernoff bound (see e.g.~\cite{Doerr}*{Equation 1.10.5 and Theorem 1.10.21}) to $Y^{(j)}(d)/3$ with $Y_i(d)/3 \in [0, 1]$. Further using 
+\[
+f(d) > (L - \varepsilon)d^a, \qquad \varepsilon < \frac{L}{4}, \qquad \text{and} \qquad \frac{d^a}{k} > \frac{\sqrt{h}}{2}
+\]
+(where the first inequality follows from $d \ge \sqrt{h}$ and the assumption that $h$ is large enough) finishes the proof of the third property and hence Theorem~\ref{main}:
+%
+\begin{align*}
+\mathbb{P}\left(Y^{(j)}(d) > \frac{f(d)}{k}\right) 
+&\le \mathbb{P}\left( \frac{Y^{(j)}(d)}{3} > \left(1 + \frac{\varepsilon}{2L}\right) \left(L - \frac{3\varepsilon}{2}\right) \frac{d^a}{3 k} \right) \\
+&\le \exp \left(- \frac{\varepsilon^2 (L - 3\varepsilon/2)d^a}{36L^2 k} \right) \\
+&< \exp \left(- \frac{\varepsilon^2 \sqrt{h}}{144L} \right) = o(h^{-3}). \qedhere
+\end{align*}
+
+
+\section{Sublinear functions} \label{sec:smalla}
+It is natural to wonder whether Theorem~\ref{main} can be extended to functions for which the corresponding exponent $a$ is smaller than $1$. As it turns out, there is a natural barrier at
+\[
+a_0 := \frac{\log 2}{\log(3/2)} - 1 \approx 0.71,
+\]
+which follows from the following result.
+
+\begin{theorem} \label{smallalower}
+If the function $f : \mathbb{N} \to \mathbb{N}_0$ is such that there exist real numbers $a \ge 0$ and $L > 0$ with
+\[
+L = \lim_{d \to \infty} \frac{f(d)}{d^a},
+\]
+then we have the lower bound
+\[
+D_f(n) \ge \left(\frac{(2a+2)^{\frac{a+2}{a+1}}}{3(a+2) L^{\frac{1}{a+1}}} + o(1) \right) n^{\frac{a+2}{a+1}}.
+\]
+\end{theorem}
+
+We remark that the right-hand side of this lower bound is $\frac{2^{\frac{a+2}{a+1}}}{3}$ times the asymptotic in Theorem~\ref{main}. This factor is larger than $1$ whenever $
+a < a_0$, implying that Theorem~\ref{main} cannot be extended to any $a \in [0, a_0)$.
+
+\begin{proof}[Proof of Theorem~\ref{smallalower}]
+Given an $f$-ruler with $n$ marks and diameter $D$, let $g_1, g_2, \ldots, g_{n-1}$ be its consecutive gaps. In addition to looking at these $n-1$ gaps (i.e. what we did in the lower bound proof in Section~\ref{sec:lower}), we also consider the $n-2$ differences $g_1 + g_2, g_2 + g_3, \ldots, g_{n-2} + g_{n-1}$. Adding up all these differences gives
+\[
+\sum_{i=1}^{n-1} g_i + \sum_{i=1}^{n-2} (g_i + g_{i+1}) = 3D - g_1 - g_{n-1} < 3D.
+\]
+Instead of $n-1$ gaps, we now have a total of $2n-3$ differences to work with, hence let $k$ be the largest integer with
+\[
+\sum_{d=1}^k f(d) \le 2n-3.
+\]
+Then by the maximality of $k$ we have 
+\[
+k = \left(\frac{2a+2}{L} + o(1) \right)^{\frac{1}{a+1}} n^{\frac{1}{a+1}},
+\]
+while
+\[
+3D \ge \sum_{d=1}^k f(d)d = \big(L + o(1) \big) \sum_{d=1}^k d^{a+1} = \left(\frac{L}{a+2} + o(1) \right) k^{a+2}.
+\]
+Substituting our bound for $k$ into this latter inequality gives the desired result after dividing by $3$.
+\end{proof}
+
+The asymptotic determination of $D_f(n)$ for $f \sim Ld^a$ with $a \in (0, 1)$ is therefore still open in general. It can be shown that
+\[
+\lim_{n \rightarrow \infty} \frac{D_f(n)}{n^{\frac{a+2}{a+1}}/L^{\frac{1}{a+1}}}
+\]
+exists and can be written as a continuous function of $a$. However, it is unclear what this function should be exactly, particularly when $a$ is sufficiently small, in which case neither of the lower bounds in Theorem~\ref{main} and Theorem~\ref{smallalower} is tight.
+
+
+
+\begin{bibdiv}
+\begin{biblist}
+
+\bib{2025.AchimEtAl}{article}{
+    author = {{T. Achim et al.}},
+    title = {Aristotle: {IMO}-level automated theorem proving},
+    journal = {\href{https://arxiv.org/abs/2510.01346}{arXiv:2510.01346}},
+    date = {2025},
+}
+
+\bib{1984.Atkinson&Hassenklover}{report}{
+    author = {Atkinson, M. D.},
+    author = {Hassenklover, A.},
+    title = {Sets of integers with distinct differences},
+    type = {Technical Report},
+    number = {TR-63},
+    organization = {School of Computer Science, Carleton University},
+    address = {Ottawa},
+    date = {1984},
+}
+
+\bib{1986.Atkinson&Santoro&Urrutia}{article}{
+    author = {Atkinson, M. D.},
+    author = {Santoro, N.},
+    author = {Urrutia, J.},
+    title = {Integer sets with distinct sums and differences and
+             carrier frequency assignments for nonlinear repeaters},
+    journal = {IEEE Trans. Commun.},
+    volume = {34},
+    number = {6},
+    date = {1986},
+    pages = {614--617},
+    doi = {10.1109/TCOM.1986.1096587},
+}
+
+\bib{2015.Caicedo&Martos&Trujillo}{article}{
+    author = {Caicedo, Y.},
+    author = {Martos, C. A.},
+    author = {Trujillo, C. A.},
+    title = {$g$-Golomb rulers},
+    journal = {Rev. Integr. Temas Mat.},
+    volume = {33},
+    number = {2},
+    date = {2015},
+    pages = {161--172},
+    doi = {10.18273/revint.v33n2-2015006},
+}
+
+\bib{2026.Carter&OBryant&Tao}{article}{
+    author = {Carter, D.},
+    author = {O'Bryant, K.},
+    author = {Tao, T.},
+    title = {On the diameter and distribution of Sidon sets},
+    journal = {\href{https://arxiv.org/abs/2610.36207}{arXiv:2610.36207}},
+    date = {2026},
+}
+
+\bib{Doerr}{article}{
+    author = {Doerr, B.},
+    title = {Probabilistic tools for the analysis of randomized optimization heuristics},
+    book = {
+        title = {Theory of evolutionary computation:
+                 Recent developments in discrete optimization},
+        editor = {Doerr, B.},
+        editor = {Neumann, F.},
+        publisher = {Springer},
+        address = {Cham},
+    },
+    date = {2020},
+    pages = {1--87},
+    doi = {10.1007/978-3-030-29414-4\_1},
+}
+
+\bib{2026.Gupta&OBryant}{article}{
+    author = {Gupta, A.},
+    author = {O'Bryant, K.},
+    title = {Optimal diameters of high multiplicity $g$-Golomb rulers},
+    journal = {\href{https://arxiv.org/abs/2605.14229}{arXiv:2605.14229}},
+    date = {2026},
+}
+
+\bib{2021.Ojeda&Urbano&Solarte}{article}{
+    author = {Martos Ojeda, C. A.},
+    author = {Daza Urbano, D. F.},
+    author = {Trujillo Solarte, C. A.},
+    title = {Near-optimal $g$-Golomb rulers},
+    journal = {IEEE Access},
+    volume = {9},
+    date = {2021},
+    pages = {65482--65489},
+    doi = {10.1109/ACCESS.2021.3075877},
+}
+
+\bib{2004.Obryant}{article}{
+    author = {O'Bryant, K.},
+    title = {A complete annotated bibliography of work related to Sidon sequences},
+    journal = {Electron. J. Combin.},
+    date = {2004},
+    note = {Dynamic Survey DS11, 39 pp.},
+    doi = {10.37236/32},
+}
+\bib{2026.Williams}{article}{
+    author = {Williams, Ariel},
+    title = {The sharp asymptotic diameter of linear-multiplicity rulers},
+    journal = {Zenodo preprint},
+    date = {2026},
+    doi = {10.5281/zenodo.24259347},
+}
+\end{biblist}
+\end{bibdiv}
+
+
+
+\end{document}
